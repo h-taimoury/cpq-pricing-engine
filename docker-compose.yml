@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cpq}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cpq_dev_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-cpq}
+    volumes:
+      - cpq_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cpq} -d ${POSTGRES_DB:-cpq}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-cpq}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-cpq}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-cpq_dev_change_me}
+      CPQ_RATE_LIMIT_PER_MIN: ${CPQ_RATE_LIMIT_PER_MIN:-120}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3001:80"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+volumes:
+  cpq_pg_data:

@@ -1,0 +1,18 @@
+# Secrets & local env
+.env
+
+# Maven / Java build artifacts
+api/target/
+*.jar
+*.war
+*.class
+
+# Node / Frontend (Slice 5)
+web/node_modules/
+web/dist/
+
+# OS & Editors
+.DS_Store
+.idea/
+*.iml
+.vscode/
