@@ -18,8 +18,8 @@ jobs:
           distribution: temurin
           java-version: 25
           cache: maven
-      - name: Run Maven unit tests
-        run: ./mvnw -B test
+      - name: Run Maven unit and Testcontainers integration tests
+        run: ./mvnw -B verify
 
   compose-validate:
     runs-on: ubuntu-latest
