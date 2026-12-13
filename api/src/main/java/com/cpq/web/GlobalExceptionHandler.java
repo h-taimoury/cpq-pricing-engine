@@ -3,6 +3,7 @@ package com.cpq.web;
 import com.cpq.pricing.TenantNotFoundException;
 import com.cpq.quote.IdempotencyConflictException;
 import com.cpq.quote.QuoteNotFoundException;
+import com.cpq.webhook.WebhookNotFoundException;
 import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -29,6 +30,14 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleQuoteNotFound(QuoteNotFoundException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         problem.setTitle("Quote Not Found");
+        attachCorrelation(problem);
+        return problem;
+    }
+
+    @ExceptionHandler(WebhookNotFoundException.class)
+    public ProblemDetail handleWebhookNotFound(WebhookNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Webhook Delivery Not Found");
         attachCorrelation(problem);
         return problem;
     }
