@@ -13,7 +13,7 @@
 
     <groupId>com.cpq</groupId>
     <artifactId>cpq-api</artifactId>
-    <version>0.3.0</version>
+    <version>0.4.0</version>
     <name>cpq-api</name>
     <description>Multi-Tenant Dynamic Pricing and Quote Engine (CPQ)</description>
 
@@ -21,6 +21,7 @@
         <java.version>25</java.version>
         <maven.compiler.release>25</maven.compiler.release>
         <springdoc.version>3.2.1</springdoc.version>
+        <openpdf.version>4.0.0</openpdf.version>
     </properties>
 
     <dependencies>
@@ -62,6 +63,11 @@
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${springdoc.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+            <version>${openpdf.version}</version>
         </dependency>
 
         <dependency>
