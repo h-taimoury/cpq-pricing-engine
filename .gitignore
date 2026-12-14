@@ -16,3 +16,8 @@ web/dist/
 .idea/
 *.iml
 .vscode/
+node_modules/
+dist/
+.playwright/
+test-results/
+playwright-report/
