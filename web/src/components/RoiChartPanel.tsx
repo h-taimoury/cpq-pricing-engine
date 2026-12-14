@@ -159,7 +159,12 @@ export function RoiChartPanel({ breakdown }: RoiChartPanelProps) {
           </figcaption>
         </figure>
       ) : (
-        <div className="mt-4 max-h-72 overflow-auto rounded-lg border border-slate-200">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Monthly amortization and cumulative ROI schedule"
+          className="mt-4 max-h-72 overflow-auto rounded-lg border border-slate-200"
+        >
           <table className="w-full border-collapse text-left text-xs">
             <caption className="sr-only">
               Monthly amortization and cumulative ROI schedule

@@ -56,38 +56,40 @@ export function RuleEditorPanel({
         </div>
 
         {activeRule ? (
-          <dl className="space-y-2.5 text-xs">
-            <div>
-              <dt className="font-medium text-slate-600">Tenant</dt>
-              <dd className="mt-0.5 font-mono font-semibold text-slate-900">
-                {activeRule.tenant_id}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-medium text-slate-600">Immutable Version</dt>
-              <dd className="mt-0.5 font-mono font-semibold text-indigo-800">
-                v{activeRule.version}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-medium text-slate-600">Published At</dt>
-              <dd className="mt-0.5 font-mono text-slate-800">
-                {formatTimestamp(activeRule.created_at)}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-medium text-slate-600">SHA-256 Checksum</dt>
-              <dd className="mt-0.5 break-all rounded bg-slate-100 p-2 font-mono text-[11px] text-slate-800">
-                {activeRule.checksum_sha256}
-              </dd>
-            </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700">
+          <>
+            <dl className="space-y-2.5 text-xs">
+              <div>
+                <dt className="font-medium text-slate-600">Tenant</dt>
+                <dd className="mt-0.5 font-mono font-semibold text-slate-900">
+                  {activeRule.tenant_id}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-medium text-slate-600">Immutable Version</dt>
+                <dd className="mt-0.5 font-mono font-semibold text-indigo-800">
+                  v{activeRule.version}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-medium text-slate-600">Published At</dt>
+                <dd className="mt-0.5 font-mono text-slate-800">
+                  {formatTimestamp(activeRule.created_at)}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-medium text-slate-600">SHA-256 Checksum</dt>
+                <dd className="mt-0.5 break-all rounded bg-slate-100 p-2 font-mono text-[11px] text-slate-800">
+                  {activeRule.checksum_sha256}
+                </dd>
+              </div>
+            </dl>
+            <p className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
               Publishing edited JSON calls{" "}
               <code className="font-mono font-semibold">PUT /api/v1/rules</code> and appends a new
               immutable version (<code className="font-mono">v{activeRule.version + 1}</code>).
               Existing quotes stay pinned to the rule version used at creation time.
-            </div>
-          </dl>
+            </p>
+          </>
         ) : (
           <p className="text-xs text-slate-600">Loading active pricing rule…</p>
         )}

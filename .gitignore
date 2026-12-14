@@ -21,3 +21,6 @@ dist/
 .playwright/
 test-results/
 playwright-report/
+.venv/
+.env.prod
+loadtest/__pycache__/

@@ -1,0 +1,7 @@
+# Append this block to your shared Hetzner CX33 Caddyfile (alongside App 1's RAG site block)
+# and set CPQ_DOMAIN=cpq.yourdomain.de in the shared Caddy .env before reloading Caddy.
+
+{$CPQ_DOMAIN:cpq.example.com} {
+    encode zstd gzip
+    reverse_proxy cpq-web:80
+}

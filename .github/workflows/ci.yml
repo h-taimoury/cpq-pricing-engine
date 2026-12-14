@@ -26,7 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate docker-compose.yml
-        run: docker compose config -q
+        env:
+          POSTGRES_PASSWORD: ci_validation_placeholder
+          CORS_ORIGINS: https://cpq.example.com
+        run: |
+          docker compose config -q
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml config -q
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml config | grep -q "published:" && exit 1 || true
 
   web-typecheck-and-unit:
     runs-on: ubuntu-latest

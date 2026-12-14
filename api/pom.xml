@@ -13,7 +13,7 @@
 
     <groupId>com.cpq</groupId>
     <artifactId>cpq-api</artifactId>
-    <version>0.4.0</version>
+    <version>1.0.0</version>
     <name>cpq-api</name>
     <description>Multi-Tenant Dynamic Pricing and Quote Engine (CPQ)</description>
 

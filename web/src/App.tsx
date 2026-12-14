@@ -366,10 +366,24 @@ export function App() {
     if (!selectedTenantId) {
       return;
     }
+    const previousMode = selectedTenant?.webhook_mode;
+    setTenants((prev) =>
+      prev.map((t) =>
+        t.tenant_id === selectedTenantId ? { ...t, webhook_mode: mode } : t,
+      ),
+    );
     setUpdatingWebhookMode(true);
     try {
       await updateTenantWebhookMode(selectedTenantId, mode);
       await refreshTenants();
+    } catch {
+      if (previousMode) {
+        setTenants((prev) =>
+          prev.map((t) =>
+            t.tenant_id === selectedTenantId ? { ...t, webhook_mode: previousMode } : t,
+          ),
+        );
+      }
     } finally {
       setUpdatingWebhookMode(false);
     }
